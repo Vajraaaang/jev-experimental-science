@@ -1,12 +1,22 @@
 """Private generation and stable independent random streams."""
+
+import hashlib
 from dataclasses import dataclass
 from itertools import product
-import hashlib
-import numpy as np
-from .worlds import Mechanism, matched_mechanism, integrate, equilibrium
 
-STREAMS = {'baseline_culture': 1, 'baseline_noise': 2, 'culture': 3, 'noise': 4,
-           'final': 5, 'policy': 6, 'mechanism': 7, 'target': 8, 'planner': 9}
+import numpy as np
+
+from .dynamics import Mechanism, matched_mechanism
+
+STREAMS = {
+    "baseline_culture": 1,
+    "baseline_noise": 2,
+    "culture": 3,
+    "noise": 4,
+    "final": 5,
+    "mechanism": 7,
+    "target": 8,
+}
 
 
 def stream(seed, name, index=0):
@@ -21,7 +31,8 @@ class PrivateTask:
 
 
 def make_task(mechanism, seed, config, target=None):
-    if target is None: target = tuple(.5 + stream(seed, 'target').choice([-.08, .08], 2))
+    if target is None:
+        target = tuple(0.5 + stream(seed, "target").choice([-0.08, 0.08], 2))
     return PrivateTask(mechanism, tuple(target), int(seed))
 
 
@@ -38,15 +49,15 @@ def finite_family():
         W[5, 2:4] = np.array(signs[2:4]) * 1.5
         W[6, 4:6] = [1.55, 1.55]
         W[7, 4:6] = [signs[4] * 1.55, -signs[4] * 1.55]
-        result.append(matched_mechanism(W, np.array([1., 1., 1., 1., 1.2, 1.2, .7, .7])))
+        result.append(matched_mechanism(W, np.array([1.0, 1.0, 1.0, 1.0, 1.2, 1.2, 0.7, 0.7])))
     return result
 
 
-def continuous_family(seed, count, parameter_range=(.9, 1.05)):
+def continuous_family(seed, count, parameter_range=(0.9, 1.05)):
     """Independently drawn low-dimensional continuous parameter variations."""
-    if not 0 < parameter_range[0] <= parameter_range[1] <= 3.2/3:
-        raise ValueError('control gain range violates declared row-norm bound')
-    rng = stream(seed, 'mechanism')
+    if not 0 < parameter_range[0] <= parameter_range[1] <= 3.2 / 3:
+        raise ValueError("control gain range violates declared row-norm bound")
+    rng = stream(seed, "mechanism")
     finite = finite_family()
     result = []
     for _ in range(count):
@@ -54,7 +65,7 @@ def continuous_family(seed, count, parameter_range=(.9, 1.05)):
         scale = rng.uniform(*parameter_range)
         W = m.W.copy()
         W[:6] *= scale
-        rates = m.gamma * rng.uniform(.9, 1.1)
+        rates = m.gamma * rng.uniform(0.9, 1.1)
         result.append(matched_mechanism(W, rates))
     return result
 
@@ -63,11 +74,20 @@ def mechanism_hash(m):
     return hashlib.sha256(m.W.tobytes() + m.b.tobytes() + m.gamma.tobytes()).hexdigest()
 
 
-def split_manifests():
-    """Mechanism-disjoint continuous parameter groups; finite diagnostic is separate."""
-    result = {}
-    for split, seed in [('train', 7101), ('validation', 8101), ('test', 9101)]:
-        mechanisms = continuous_family(seed, 128)
-        result[split] = [{'parent_id': f'{split}-{i:04}', 'mechanism_hash': mechanism_hash(m),
-                          'seed': seed * 1000 + i} for i, m in enumerate(mechanisms)]
+def quadrature_family(order=2):
+    """Complete discrete sign support times independent uniform-parameter quadrature.
+
+    No true episode parameter is inserted. Two-point Gauss-Legendre gives equal
+    weights, compatible with the uniform discrete belief support implementation.
+    """
+    if order not in (1, 2):
+        raise ValueError("only equal-weight order1/2 supported")
+    nodes = np.polynomial.legendre.leggauss(order)[0]
+    gains = 0.975 + 0.075 * nodes
+    rates = 1 + 0.1 * nodes
+    result = []
+    for m, gain, rate in product(finite_family(), gains, rates):
+        W = m.W.copy()
+        W[:6] *= gain
+        result.append(matched_mechanism(W, m.gamma * rate))
     return result

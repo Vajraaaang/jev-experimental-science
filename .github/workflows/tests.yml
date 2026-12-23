@@ -1,69 +1,26 @@
-name: Research verification
+name: Verify Jev experiments
 
-on:
-  push:
-  pull_request:
+on: [push, pull_request]
 
 permissions:
   contents: read
 
 jobs:
-  linux:
-    name: Linux CPU tests and archived results
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+  replay:
+    name: Replay and test on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-26]
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
           cache: pip
-      - name: Install the tested dependencies with CPU PyTorch
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install 'torch==2.14.1' --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install -r "$GITHUB_WORKSPACE/requirements.lock"
-          python -m pip install --no-build-isolation --no-deps -e "$GITHUB_WORKSPACE"
-      - name: Verify the scientific and training contracts
-        run: |
-          python -m pytest "$GITHUB_WORKSPACE/tests" -c "$GITHUB_WORKSPACE/pyproject.toml"
-          experimentlab validate-science --suite diagnostic --output "$RUNNER_TEMP/science-validation"
-          experimentlab doctor --output "$RUNNER_TEMP/machine-inspection"
-      - name: Verify the archive, recompute statistics and replay hosted outcomes
-        run: |
-          env -u TYPESAFE_API_KEY python -B "$GITHUB_WORKSPACE/scripts/replay_jev_m2_recorded_actions.py" \
-            --root "$GITHUB_WORKSPACE"
-      - name: Regenerate the PPO comparison tables
-        run: |
-          python -B "$GITHUB_WORKSPACE/scripts/summarize_ppo_m2.py" \
-            --root "$GITHUB_WORKSPACE" --output "$RUNNER_TEMP/ppo-m2-summary"
-          cmp "$RUNNER_TEMP/ppo-m2-summary/COMPARISONS.md" "$GITHUB_WORKSPACE/reports/jev-rl-m2/summary-01/COMPARISONS.md"
-          cmp "$RUNNER_TEMP/ppo-m2-summary/summary.json" "$GITHUB_WORKSPACE/reports/jev-rl-m2/summary-01/summary.json"
-      - name: Regenerate the hosted outcome figures
-        run: |
-          python -B "$GITHUB_WORKSPACE/scripts/plot_m2_outcomes.py" \
-            --root "$GITHUB_WORKSPACE" --output "$RUNNER_TEMP/hosted-figures"
-          cmp "$RUNNER_TEMP/hosted-figures/figure-data.json" "$GITHUB_WORKSPACE/reports/jev-rl-m2/figures/figure-data.json"
-  macos-replay:
-    name: Apple Silicon simulator outcome replay
-    runs-on: macos-26
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-python@v7.1.0
-        with:
-          python-version: '3.12.1'
-          cache: pip
-      - name: Install the reference platform dependencies
-        run: python -m pip install -r "$GITHUB_WORKSPACE/requirements.lock"
-      - name: Record the numerical runtime
-        run: python -c 'import numpy; numpy.show_config(); numpy.show_runtime()'
-      - name: Replay the complete PPO confirmation with its original verifier
-        run: |
-          env -u TYPESAFE_API_KEY python -B \
-            "$GITHUB_WORKSPACE/reports/jev-rl-m2/confirmation-01/source_snapshot/scripts/ppo_m2_confirm.py" \
-            replay --output "$GITHUB_WORKSPACE/reports/jev-rl-m2/confirmation-01"
-      - name: Replay hosted measurements, costs and rewards
-        run: |
-          env -u TYPESAFE_API_KEY python -B "$GITHUB_WORKSPACE/scripts/replay_jev_m2_recorded_actions.py" \
-            --root "$GITHUB_WORKSPACE"
+          cache-dependency-path: requirements.lock
+      - run: python -m pip install -r requirements.lock
+      - run: python -m pytest
+      - run: python reproduce.py --case m007

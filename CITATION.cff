@@ -1,14 +1,13 @@
 cff-version: "1.2.0"
-message: "If you use this research software or its evaluation artifacts, cite the repository and the commit that contains the evidence you used."
-title: "Experimental Scientist RL"
+message: "Please cite the version of the software and evidence you used, including the commit ID."
+title: "Jev as an experimental scientist"
 type: software
 authors:
-  - given-names: "Vajraang"
+  - name: "Vajraang"
     website: "https://github.com/Vajraaaang"
-repository-code: "https://github.com/Vajraaaang/experimental-scientist-rl"
-url: "https://github.com/Vajraaaang/experimental-scientist-rl"
+repository-code: "https://github.com/Vajraaaang/jev-experimental-science"
 keywords:
-  - sequential experimental design
-  - reinforcement learning
-  - decision models
+  - experimental design
+  - agent evaluation
+  - probabilistic forecasting
   - reproducibility

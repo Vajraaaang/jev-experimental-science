@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 363" width="1000" height="363" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Three paths to the same final decision</title><desc>Band width counts systems. All paths end without an intervention.</desc>
+<rect x="0.00" y="0.00" width="1000.00" height="363.00" rx="0" fill="#f8faf9"/>
+<text x="36.00" y="48.00" font-size="29" fill="#132b40" text-anchor="start" font-weight="700">Three paths to the same final decision</text>
+<text x="36.00" y="93.00" font-size="15" fill="#496175" text-anchor="start" font-weight="700">MEASUREMENTS</text>
+<text x="501.00" y="93.00" font-size="15" fill="#496175" text-anchor="start" font-weight="700">JEV’S CHOICE</text>
+<text x="738.00" y="93.00" font-size="15" fill="#496175" text-anchor="start" font-weight="700">HINDSIGHT CHECK</text>
+<rect x="36.00" y="108.00" width="928.00" height="1.00" rx="0" fill="#d2dfe2"/>
+<text x="36.00" y="157.00" font-size="24" fill="#3758a5" text-anchor="start" font-weight="700">3</text>
+<text x="73.00" y="156.00" font-size="19" fill="#132b40" text-anchor="start" font-weight="400">Stop immediately</text>
+<path d="M302 150 C391.0 150 391.0 187.5 480 187.5" stroke="#b9caeb" stroke-width="33" fill="none"/>
+<rect x="296.00" y="133.50" width="6.00" height="33.00" rx="0" fill="#3758a5"/>
+<text x="36.00" y="225.00" font-size="24" fill="#3758a5" text-anchor="start" font-weight="700">4</text>
+<text x="73.00" y="224.00" font-size="19" fill="#132b40" text-anchor="start" font-weight="400">One control</text>
+<path d="M302 218 C391.0 218 391.0 226.0 480 226.0" stroke="#b9caeb" stroke-width="44" fill="none"/>
+<rect x="296.00" y="196.00" width="6.00" height="44.00" rx="0" fill="#3758a5"/>
+<text x="36.00" y="293.00" font-size="24" fill="#3758a5" text-anchor="start" font-weight="700">1</text>
+<text x="73.00" y="292.00" font-size="19" fill="#132b40" text-anchor="start" font-weight="400">Control → test → control</text>
+<path d="M302 286 C391.0 286 391.0 253.5 480 253.5" stroke="#b9caeb" stroke-width="11" fill="none"/>
+<rect x="296.00" y="280.50" width="6.00" height="11.00" rx="0" fill="#3758a5"/>
+<rect x="478.00" y="171.00" width="6.00" height="88.00" rx="0" fill="#3758a5"/>
+<text x="566.00" y="213.00" font-size="33" fill="#132b40" text-anchor="middle" font-weight="700">8 of 8</text>
+<text x="566.00" y="242.00" font-size="20" fill="#132b40" text-anchor="middle" font-weight="400">No change</text>
+<path d="M648 182.0 C688.0 182.0 688.0 164 728 164" stroke="#94d5c6" stroke-width="22" fill="none"/>
+<rect x="728.00" y="153.00" width="6.00" height="22.00" rx="0" fill="#00756b"/>
+<text x="752.00" y="171.00" font-size="25" fill="#00756b" text-anchor="start" font-weight="700">2</text>
+<text x="781.00" y="170.00" font-size="18" fill="#132b40" text-anchor="start" font-weight="400">Best available choice</text>
+<path d="M648 226.0 C688.0 226.0 688.0 259 728 259" stroke="#f2c1ab" stroke-width="66" fill="none"/>
+<rect x="728.00" y="226.00" width="6.00" height="66.00" rx="0" fill="#b14321"/>
+<text x="752.00" y="266.00" font-size="25" fill="#b14321" text-anchor="start" font-weight="700">6</text>
+<text x="781.00" y="265.00" font-size="18" fill="#132b40" text-anchor="start" font-weight="400">Better choice available</text>
+<text x="36.00" y="339.00" font-size="17" fill="#496175" text-anchor="start" font-weight="400">Each band counts systems. A control measures the system without changing any input.</text>
+</svg>

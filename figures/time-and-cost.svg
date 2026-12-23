@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 455" width="1000" height="455" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Time and input cost for each decision run</title><desc>Bars sum request times and remaining elapsed time. All eight cases are shown.</desc>
+<rect x="0.00" y="0.00" width="1000.00" height="455.00" rx="0" fill="#f8faf9"/>
+<text x="36.00" y="48.00" font-size="29" fill="#132b40" text-anchor="start" font-weight="700">Time and input cost for each decision run</text>
+<rect x="36.00" y="72.00" width="15.00" height="15.00" rx="2" fill="#3d61ac"/>
+<text x="60.00" y="86.00" font-size="17" fill="#496175" text-anchor="start" font-weight="400">Forecast calls</text>
+<rect x="211.00" y="72.00" width="15.00" height="15.00" rx="2" fill="#008274"/>
+<text x="235.00" y="86.00" font-size="17" fill="#496175" text-anchor="start" font-weight="400">Choice calls</text>
+<rect x="368.00" y="72.00" width="15.00" height="15.00" rx="2" fill="#c5d1d8"/>
+<text x="392.00" y="86.00" font-size="17" fill="#496175" text-anchor="start" font-weight="400">Other time</text>
+<text x="36.00" y="129.00" font-size="17" fill="#496175" text-anchor="start" font-weight="700">System</text>
+<text x="183.00" y="129.00" font-size="17" fill="#496175" text-anchor="end" font-weight="700">Calls</text>
+<text x="807.00" y="129.00" font-size="17" fill="#496175" text-anchor="end" font-weight="700">Total</text>
+<text x="963.00" y="129.00" font-size="17" fill="#496175" text-anchor="end" font-weight="700">Input USD</text>
+<text x="221.00" y="129.00" font-size="16" fill="#496175" text-anchor="middle" font-weight="400">0 s</text>
+<rect x="221.00" y="141.00" width="1.00" height="247.00" rx="0" fill="#d2dfe2"/>
+<text x="341.00" y="129.00" font-size="16" fill="#496175" text-anchor="middle" font-weight="400">0.5 s</text>
+<rect x="341.00" y="141.00" width="1.00" height="247.00" rx="0" fill="#d2dfe2"/>
+<text x="461.00" y="129.00" font-size="16" fill="#496175" text-anchor="middle" font-weight="400">1 s</text>
+<rect x="461.00" y="141.00" width="1.00" height="247.00" rx="0" fill="#d2dfe2"/>
+<text x="581.00" y="129.00" font-size="16" fill="#496175" text-anchor="middle" font-weight="400">1.5 s</text>
+<rect x="581.00" y="141.00" width="1.00" height="247.00" rx="0" fill="#d2dfe2"/>
+<text x="701.00" y="129.00" font-size="16" fill="#496175" text-anchor="middle" font-weight="400">2 s</text>
+<rect x="701.00" y="141.00" width="1.00" height="247.00" rx="0" fill="#d2dfe2"/>
+<text x="36.00" y="162.00" font-size="18" fill="#132b40" text-anchor="start" font-weight="400">m006</text>
+<text x="183.00" y="162.00" font-size="18" fill="#132b40" text-anchor="end" font-weight="400">2</text>
+<rect x="221.00" y="147.00" width="53.17" height="18.00" rx="0" fill="#3d61ac"/>
+<rect x="274.17" y="147.00" width="55.40" height="18.00" rx="0" fill="#008274"/>
+<rect x="329.57" y="147.00" width="33.06" height="18.00" rx="0" fill="#c5d1d8"/>
+<text x="807.00" y="162.00" font-size="18" fill="#132b40" text-anchor="end" font-weight="700">0.59 s</text>
+<text x="963.00" y="162.00" font-size="18" fill="#132b40" text-anchor="end" font-weight="400">$0.000738</text>
+<text x="36.00" y="193.00" font-size="18" fill="#132b40" text-anchor="start" font-weight="400">m003</text>
+<text x="183.00" y="193.00" font-size="18" fill="#132b40" text-anchor="end" font-weight="400">2</text>
+<rect x="221.00" y="178.00" width="53.56" height="18.00" rx="0" fill="#3d61ac"/>
+<rect x="274.56" y="178.00" width="59.54" height="18.00" rx="0" fill="#008274"/>
+<rect x="334.10" y="178.00" width="36.23" height="18.00" rx="0" fill="#c5d1d8"/>
+<text x="807.00" y="193.00" font-size="18" fill="#132b40" text-anchor="end" font-weight="700">0.62 s</text>
+<text x="963.00" y="193.00" font-size="18" fill="#132b40" text-anchor="end" font-weight="400">$0.000738</text>
+<text x="36.00" y="224.00" font-size="18" fill="#132b40" text-anchor="start" font-weight="400">m005</text>
+<text x="183.00" y="224.00" font-size="18" fill="#132b40" text-anchor="end" font-weight="400">2</text>
+<rect x="221.00" y="209.00" width="54.52" height="18.00" rx="0" fill="#3d61ac"/>
+<rect x="275.52" y="209.00" width="70.49" height="18.00" rx="0" fill="#008274"/>
+<rect x="346.01" y="209.00" width="34.46" height="18.00" rx="0" fill="#c5d1d8"/>
+<text x="807.00" y="224.00" font-size="18" fill="#132b40" text-anchor="end" font-weight="700">0.66 s</text>
+<text x="963.00" y="224.00" font-size="18" fill="#132b40" text-anchor="end" font-weight="400">$0.000739</text>
+<text x="36.00" y="255.00" font-size="18" fill="#132b40" text-anchor="start" font-weight="400">m000</text>
+<text x="183.00" y="255.00" font-size="18" fill="#132b40" text-anchor="end" font-weight="400">4</text>
+<rect x="221.00" y="240.00" width="119.01" height="18.00" rx="0" fill="#3d61ac"/>
+<rect x="340.01" y="240.00" width="90.45" height="18.00" rx="0" fill="#008274"/>
+<rect x="430.46" y="240.00" width="70.79" height="18.00" rx="0" fill="#c5d1d8"/>
+<text x="807.00" y="255.00" font-size="18" fill="#132b40" text-anchor="end" font-weight="700">1.17 s</text>
+<text x="963.00" y="255.00" font-size="18" fill="#132b40" text-anchor="end" font-weight="400">$0.001509</text>
+<text x="36.00" y="286.00" font-size="18" fill="#132b40" text-anchor="start" font-weight="400">m002</text>
+<text x="183.00" y="286.00" font-size="18" fill="#132b40" text-anchor="end" font-weight="400">4</text>
+<rect x="221.00" y="271.00" width="137.15" height="18.00" rx="0" fill="#3d61ac"/>
+<rect x="358.15" y="271.00" width="85.99" height="18.00" rx="0" fill="#008274"/>
+<rect x="444.14" y="271.00" width="74.06" height="18.00" rx="0" fill="#c5d1d8"/>
+<text x="807.00" y="286.00" font-size="18" fill="#132b40" text-anchor="end" font-weight="700">1.24 s</text>
+<text x="963.00" y="286.00" font-size="18" fill="#132b40" text-anchor="end" font-weight="400">$0.001509</text>
+<text x="36.00" y="317.00" font-size="18" fill="#132b40" text-anchor="start" font-weight="400">m001</text>
+<text x="183.00" y="317.00" font-size="18" fill="#132b40" text-anchor="end" font-weight="400">4</text>
+<rect x="221.00" y="302.00" width="133.43" height="18.00" rx="0" fill="#3d61ac"/>
+<rect x="354.43" y="302.00" width="107.85" height="18.00" rx="0" fill="#008274"/>
+<rect x="462.28" y="302.00" width="77.18" height="18.00" rx="0" fill="#c5d1d8"/>
+<text x="807.00" y="317.00" font-size="18" fill="#132b40" text-anchor="end" font-weight="700">1.33 s</text>
+<text x="963.00" y="317.00" font-size="18" fill="#132b40" text-anchor="end" font-weight="400">$0.001507</text>
+<text x="36.00" y="348.00" font-size="18" fill="#132b40" text-anchor="start" font-weight="400">m004</text>
+<text x="183.00" y="348.00" font-size="18" fill="#132b40" text-anchor="end" font-weight="400">4</text>
+<rect x="221.00" y="333.00" width="126.17" height="18.00" rx="0" fill="#3d61ac"/>
+<rect x="347.17" y="333.00" width="158.13" height="18.00" rx="0" fill="#008274"/>
+<rect x="505.29" y="333.00" width="78.59" height="18.00" rx="0" fill="#c5d1d8"/>
+<text x="807.00" y="348.00" font-size="18" fill="#132b40" text-anchor="end" font-weight="700">1.51 s</text>
+<text x="963.00" y="348.00" font-size="18" fill="#132b40" text-anchor="end" font-weight="400">$0.001509</text>
+<text x="36.00" y="379.00" font-size="18" fill="#132b40" text-anchor="start" font-weight="400">m007</text>
+<text x="183.00" y="379.00" font-size="18" fill="#132b40" text-anchor="end" font-weight="400">7</text>
+<rect x="221.00" y="364.00" width="172.69" height="18.00" rx="0" fill="#3d61ac"/>
+<rect x="393.69" y="364.00" width="170.26" height="18.00" rx="0" fill="#008274"/>
+<rect x="563.95" y="364.00" width="110.85" height="18.00" rx="0" fill="#c5d1d8"/>
+<text x="807.00" y="379.00" font-size="18" fill="#132b40" text-anchor="end" font-weight="700">1.89 s</text>
+<text x="963.00" y="379.00" font-size="18" fill="#132b40" text-anchor="end" font-weight="400">$0.002265</text>
+<rect x="36.00" y="400.00" width="928.00" height="1.00" rx="0" fill="#d2dfe2"/>
+<text x="36.00" y="431.00" font-size="17" fill="#496175" text-anchor="start" font-weight="400">Other time includes reset, reference calculations, simulation and logging.</text>
+</svg>

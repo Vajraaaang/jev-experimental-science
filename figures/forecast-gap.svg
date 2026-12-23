@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 367" width="1000" height="367" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Where the forecast error came from</title><desc>Mean Brier scores for the same questions, split by whether a causal path exists.</desc>
+<rect x="0.00" y="0.00" width="1000.00" height="367.00" rx="0" fill="#f8faf9"/>
+<text x="36.00" y="48.00" font-size="29" fill="#132b40" text-anchor="start" font-weight="700">Where the forecast error came from</text>
+<text x="36.00" y="82.00" font-size="18" fill="#496175" text-anchor="start" font-weight="400">Mean Brier score   ·   lower is better</text>
+<circle cx="563.00" cy="76.00" r="7" fill="#00756b"/>
+<text x="578.00" y="82.00" font-size="18" fill="#00756b" text-anchor="start" font-weight="700">Bayesian reference</text>
+<circle cx="809.00" cy="76.00" r="7" fill="#b14321"/>
+<text x="824.00" y="82.00" font-size="18" fill="#b14321" text-anchor="start" font-weight="700">Jev</text>
+<text x="345.50" y="121.00" font-size="16" fill="#496175" text-anchor="middle" font-weight="400">0.15</text>
+<rect x="345.50" y="133.00" width="1.00" height="157.00" rx="0" fill="#d2dfe2"/>
+<text x="493.00" y="121.00" font-size="16" fill="#496175" text-anchor="middle" font-weight="400">0.20</text>
+<rect x="493.00" y="133.00" width="1.00" height="157.00" rx="0" fill="#d2dfe2"/>
+<text x="640.50" y="121.00" font-size="16" fill="#496175" text-anchor="middle" font-weight="400">0.25</text>
+<rect x="640.50" y="133.00" width="1.00" height="157.00" rx="0" fill="#d2dfe2"/>
+<text x="788.00" y="121.00" font-size="16" fill="#496175" text-anchor="middle" font-weight="400">0.30</text>
+<rect x="788.00" y="133.00" width="1.00" height="157.00" rx="0" fill="#d2dfe2"/>
+<text x="956.00" y="121.00" font-size="17" fill="#496175" text-anchor="end" font-weight="400">Gap</text>
+<text x="36.00" y="164.00" font-size="19" fill="#132b40" text-anchor="start" font-weight="700">No causal path</text>
+<text x="285.00" y="163.00" font-size="17" fill="#496175" text-anchor="end" font-weight="400">n = 16</text>
+<rect x="391.41" y="156.00" width="242.59" height="4.00" rx="0" fill="#a5b7bf"/>
+<circle cx="391.41" cy="158.00" r="8" fill="#00756b"/>
+<text x="377.41" y="164.00" font-size="18" fill="#00756b" text-anchor="end" font-weight="700">0.166</text>
+<circle cx="633.99" cy="158.00" r="8" fill="#b14321"/>
+<text x="647.99" y="164.00" font-size="18" fill="#b14321" text-anchor="start" font-weight="700">0.248</text>
+<text x="956.00" y="164.00" font-size="19" fill="#132b40" text-anchor="end" font-weight="700">+0.082</text>
+<text x="36.00" y="219.00" font-size="19" fill="#132b40" text-anchor="start" font-weight="700">Causal path</text>
+<text x="285.00" y="218.00" font-size="17" fill="#496175" text-anchor="end" font-weight="400">n = 32</text>
+<rect x="653.56" y="211.00" width="57.05" height="4.00" rx="0" fill="#a5b7bf"/>
+<circle cx="653.56" cy="213.00" r="8" fill="#00756b"/>
+<text x="639.56" y="219.00" font-size="18" fill="#00756b" text-anchor="end" font-weight="700">0.254</text>
+<circle cx="710.61" cy="213.00" r="8" fill="#b14321"/>
+<text x="724.61" y="219.00" font-size="18" fill="#b14321" text-anchor="start" font-weight="700">0.274</text>
+<text x="956.00" y="219.00" font-size="19" fill="#132b40" text-anchor="end" font-weight="700">+0.019</text>
+<text x="36.00" y="274.00" font-size="19" fill="#132b40" text-anchor="start" font-weight="700">All forecasts</text>
+<text x="285.00" y="273.00" font-size="17" fill="#496175" text-anchor="end" font-weight="400">n = 48</text>
+<rect x="566.17" y="266.00" width="118.90" height="4.00" rx="0" fill="#a5b7bf"/>
+<circle cx="566.17" cy="268.00" r="8" fill="#00756b"/>
+<text x="552.17" y="274.00" font-size="18" fill="#00756b" text-anchor="end" font-weight="700">0.225</text>
+<circle cx="685.07" cy="268.00" r="8" fill="#b14321"/>
+<text x="699.07" y="274.00" font-size="18" fill="#b14321" text-anchor="start" font-weight="700">0.265</text>
+<text x="956.00" y="274.00" font-size="19" fill="#132b40" text-anchor="end" font-weight="700">+0.040</text>
+<rect x="36.00" y="303.00" width="928.00" height="1.00" rx="0" fill="#d2dfe2"/>
+<text x="36.00" y="339.00" font-size="19" fill="#132b40" text-anchor="start" font-weight="400">68% of the total gap came from measurements the intervention could not affect.</text>
+</svg>

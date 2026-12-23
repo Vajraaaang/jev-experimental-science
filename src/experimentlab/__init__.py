@@ -1,3 +1,1 @@
-"""Bounded, synthetic experimental-design research tools."""
-
-__version__ = "0.1.0"
+"""Experimental decisions, forecasts and offline evaluation for Jev."""

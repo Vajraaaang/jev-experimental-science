@@ -1,41 +1,64 @@
-# Experimental Scientist RL
+# Jev as an experimental scientist
 
-A benchmark for choosing measurements under a budget. A policy observes noisy readings from a synthetic dynamical system, buys up to four measurements from 36 assay actions, and commits to one of nine final actions. The evaluator measures target error, assay cost, and intervention effort. We compare PPO, imitation learning, fixed designs, Bayesian planning, and typed decisions from TypeSafe Jev. [Task and scoring protocol](docs/protocol.md)
+**Can Jev decide what to measure, when to stop, and what to change?** In each of eight synthetic systems, I gave TypeSafe’s `jev-1.14.0` a noisy baseline, two target values and a budget for up to four experiments. It could choose from 36 measurements and nine final actions. The simulator kept the true system hidden.
 
-## Main results
+Jev’s final decision was **no intervention in all eight systems**. That was the best available action in two. Six of the seven measurements Jev bought could not distinguish the possible systems, even with perfect readout precision.
 
-The hosted development study completed **600 cases across eight synthetic mechanisms and five PPO seeds** with pinned `jev-1.14.0`. All three registered benefit criteria failed. Return differences below are first method minus comparator. Lower Brier error is better. [Research note](docs/m2-research-note.md) · [Registered analysis](docs/jev_rl_m2_analysis_registration.json)
+[Replay a decision](#replay-a-decision) · [Methods](docs/methods.md) · [Recorded requests](data/decision) · [Results](results/summary.json)
 
-| Comparison | Result |
-|---|---|
-| Full Jev arbitration vs. standalone PPO | Return **−0.04638** (adjusted 98.33% CI [−0.14957, +0.00618]). |
-| Jev reranking vs. full arbitration | **56.3% lower estimated API spend**. Return **+0.02066** (adjusted 98.33% CI [−0.09145, +0.14744]). |
-| Jev forecasts vs. Bayesian posterior | Brier error **0.26511 vs. 0.22480** on 48 matched events. Difference **+0.04030** (adjusted 98.33% CI [+0.00444, +0.07652]). |
-| Selected PPO vs. frozen v6 PPO | Return **+0.00630** on 128 development mechanisms (paired 95% CI [−0.00170, +0.02062]). |
+![Three systems stopped immediately, four bought one control, and one bought three measurements. Jev left all eight unchanged. Six had a better option.](figures/decisions.svg)
 
-The results cover the declared synthetic mechanism families. The final split remains unopened. [Full results and limitations](docs/results.md)
+## What happened in one experiment?
 
-![Paired return, target-error, and forecast-error effects with confidence intervals. Zero of three registered benefit criteria passed.](reports/jev-rl-m2/figures/paired-effects.png)
+In [system m007](docs/decision.md), Jev needed to raise X6 to 0.58 and lower X7 to 0.42. It first paid to observe the unchanged system. It then reduced input X0 and saw both readings move toward their targets. Jev ordered another unchanged measurement and stopped without intervening.
 
-[Return and API spend by policy](reports/jev-rl-m2/figures/return-and-spend.png) · [Forecast error by mechanism](reports/jev-rl-m2/figures/forecast-error.png)
+The run used **7.2 of 8 measurement units**, seven API calls and 1.89 seconds. A Bayesian model given exactly those readings chose a stronger reduction of X0. Replaying that choice cut mean squared error (MSE) from 0.006400 to 0.000899.
 
-## Reproduce the results
+## How good were the decisions?
 
-From a clone of this repository, run with Python 3.12:
+I scored every possible final action after each run. A match means the chosen action minimized 100 × target MSE + 0.05 × final dose. Ties count. Total loss adds 0.01 per measurement unit.
+
+| Who chose the measurements → final action | Best action | Mean target MSE ↓ | Mean units ↓ | Mean total loss ↓ |
+|---|---:|---:|---:|---:|
+| Stop immediately → no change | 2/8 | 0.006400 | 0.00 | 0.64000 |
+| **Jev → Jev** | **2/8** | **0.006400** | **2.25** | **0.66250** |
+| Jev → Bayesian model | 3/8 | 0.005712 | 2.25 | 0.59873 |
+| Fixed schedule → Bayesian model | 6/8 | 0.003674 | 6.40 | 0.45137 |
+| Bayesian planner → Bayesian model | 8/8 | 0.002308 | 4.40 | 0.30475 |
+
+Changing only the final decision helped in one case. The other five misses had no measurements with an active intervention. The planner knew the simulator’s mathematical family, which makes it a strong reference. [All 72 final actions](results/final_choices.csv) · [Per-system choices](results/cases.csv)
+
+## What did the forecast task reward?
+
+A separate test fixed the measurements in advance. Jev predicted whether the mean of eight noisy readings would exceed the observed baseline mean. Across **48 forecasts** its Brier score was **0.26511**, compared with 0.25000 for predicting 50% every time and 0.22480 for the Bayesian model. Lower scores indicate better probabilities.
+
+The Jev minus Bayesian difference was +0.04030. A paired 95% bootstrap interval of +0.01002 to +0.07051 treats each system as one unit.
+
+![The Jev minus Bayesian Brier gap was 0.082 for 16 unaffected readings and 0.019 for 32 readings the intervention could affect.](figures/forecast-gap.svg)
+
+**One third of the questions accounted for 68% of the error gap.** The input could never affect X5 in those 16 questions. Knowing the baseline and noise level was enough to match the Bayesian forecast on them. This post hoc check shows how the benchmark rewards modeling measurement noise. [Bias analysis and uncertainty](docs/methods.md#what-the-forecast-task-measures) · [All 48 forecasts](results/probe.csv)
+
+## Cost and latency
+
+| Eight runs each | API calls | Estimated input cost, total | Median call | Median run |
+|---|---:|---:|---:|---:|
+| Jev chooses experiments | 29 | $0.01051 | 227 ms | 1.203 s |
+| Jev forecasts fixed experiments | 24 | $0.00362 | 196 ms | 0.833 s |
+
+![Case times ranged from 0.59 to 1.89 seconds, split by forecast calls, choice calls and local work.](figures/time-and-cost.svg)
+
+Forecasting consumed 63% of decision-run input tokens. The estimates use the recorded rate of $0.042 per million input tokens. Measurement units are virtual. Run times include simulation, reference calculations and logging. [Call records](results/calls.csv)
+
+## Replay a decision
+
+From a clone with Python 3.12, run the following in a virtual environment. Replay needs no API key.
 
 ```bash
-PROJECT="$(pwd -P)"
-python3.12 "$PROJECT/scripts/bootstrap.py"
-"$PROJECT/.venv/bin/python" -B "$PROJECT/scripts/replay_jev_m2_recorded_actions.py" \
-  --root "$PROJECT"
+python -m pip install -r requirements.lock
+python reproduce.py --case m007
+python -m pytest
 ```
 
-This checks artifact hashes, regenerates the analyses, and replays all 600 hosted cases from saved actions on CPU. The public replay requires neither an API key nor model weights. [Reproduction guide](docs/m2-reproduction.md) · [Linux and macOS checks](https://github.com/Vajraaaang/experimental-scientist-rl/actions/workflows/tests.yml)
+The replay verifies the journals, reruns the simulator, checks the Bayesian reference and compares every table and figure with the committed version. Use `python reproduce.py --write` to regenerate them. [Jev request builder](docs/jev.md) · [Scoring code](src/experimentlab/grading.py) · [Evidence guide](data/README.md)
 
-## Evidence and code
-
-- [Hosted analysis](reports/jev-rl-m2/hosted-analysis-01/REPORT.md) and [per-case traces](reports/jev-rl-m2/hosted-study-01/episodes)
-- [PPO configuration study](reports/jev-rl-m2/REPORT.md) and [compute and performance tables](reports/jev-rl-m2/summary-01/COMPARISONS.md)
-- [Policy card](docs/m2-policy-card.md), [evidence card](docs/m2-evidence-card.md), and [simulator and policy code](src/experimentlab)
-
-Cite the commit containing the evidence you use. The repository currently specifies no reuse license. [Citation metadata](CITATION.cff)
+**Scope.** This is a development study of eight synthetic systems, with one run per condition per system. One system also served in an engineering check. The next test should vary menu order and target direction on matched systems to distinguish a preference for doing nothing from sensitivity to the prompt.

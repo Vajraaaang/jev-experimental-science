@@ -2,7 +2,26 @@
 
 **Can Jev decide what to measure, when to stop, and what to change?** In each of eight synthetic systems, I gave TypeSafe’s `jev-1.14.0` a noisy baseline, two target values and a budget for up to four experiments. It could choose from 36 measurements and nine final actions. The simulator kept the true system hidden.
 
-Jev’s final decision was **no intervention in all eight systems**. That was the best available action in two. Six of the seven measurements Jev bought could not distinguish the possible systems, even with perfect readout precision.
+**Jev chose no intervention in all eight systems.** That was the best action in two. A fresh paired experiment tested whether clearer instructions or better measurements would change Jev’s decisions.
+
+## Did the revised prompt help?
+
+On December 23, 2026, I ran both prompts on the same eight systems using `jev-1.14.0`. The revision explained the known baseline, the value of testing and how to compare doses. **Both prompts scored 2/8 in both tests.** Jev chose no intervention in all 32 final decisions.
+
+| Test | Original prompt | Revised prompt | Mean total loss, original → revised ↓ |
+|---|---:|---:|---:|
+| Jev chose its own measurements | 2/8 | 2/8 | 0.66475 → 0.64350 |
+| Both prompts received the same three active measurements | 2/8 | 2/8 | 0.70400 → 0.70400 |
+
+The revised prompt cut purchases from eight to one. That accounts for the entire decrease in loss. Stopping immediately without intervening would have scored 2/8 at a loss of 0.64000.
+
+The second test isolates the final decision. A Bayesian estimator using the same readings got **8/8**, so measurement selection alone cannot explain Jev’s misses. The estimator implements the simulator family numerically. The prompt and the fixed schedule were developed on these cases, and each condition ran once per system.
+
+[Paired results and per-system paths](paired/tables.md) · [What changed](paired/methods.md) · [Revised prompt](diagnostics/prompts.py) · [All 57 new API calls](paired/records/calls.jsonl)
+
+## Original study · November 14, 2026
+
+The following figures and original results describe the earlier run. Six of the seven measurements Jev bought could not distinguish the possible systems, even with perfect readout precision.
 
 [Replay a decision](#replay-a-decision) · [Methods](docs/methods.md) · [Recorded requests](data/decision) · [Results](results/summary.json) · [Linux and macOS checks](https://github.com/Vajraaaang/jev-experimental-science/actions/workflows/tests.yml)
 
@@ -56,9 +75,10 @@ From a clone with Python 3.12, run the following in a virtual environment. Repla
 ```bash
 python -m pip install -r requirements.lock
 python reproduce.py --case m007
+PYTHONPATH=src python -m paired.replay
 python -m pytest
 ```
 
-The replay verifies the journals, reruns the simulator, checks the Bayesian reference and compares every table and figure with the committed version. Use `python reproduce.py --write` to regenerate them. [Jev request builder](docs/jev.md) · [Scoring code](src/experimentlab/grading.py) · [Evidence guide](data/README.md)
+The first replay verifies the original journals, reruns the simulator, checks the Bayesian reference and compares the original tables and figures with the committed version. The second replay verifies the paired requests, responses, paths and results. [Jev request builder](docs/jev.md) · [Scoring code](src/experimentlab/grading.py) · [Evidence guide](data/README.md)
 
 **Scope.** This is a development study of eight synthetic systems, with one run per condition per system. One system also served in an engineering check. The next test should vary menu order and target direction on matched systems to distinguish a preference for doing nothing from sensitivity to the prompt.

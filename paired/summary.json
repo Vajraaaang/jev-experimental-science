@@ -1,0 +1,85 @@
+{
+  "adaptive": {
+    "original": {
+      "hits": 2,
+      "active_cases": 1,
+      "active_tests": 2,
+      "purchases": 8,
+      "unchanged_commits": 8,
+      "mean_units": 2.475,
+      "mean_total_loss": 0.66475,
+      "bayes_hits": 3
+    },
+    "revised": {
+      "hits": 2,
+      "active_cases": 1,
+      "active_tests": 1,
+      "purchases": 1,
+      "unchanged_commits": 8,
+      "mean_units": 0.35,
+      "mean_total_loss": 0.6435,
+      "bayes_hits": 2
+    },
+    "accuracy_difference": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "total_loss_difference": {
+      "mean": -0.02125,
+      "ci95": [
+        -0.0395,
+        -0.00725
+      ]
+    }
+  },
+  "fixed": {
+    "original": {
+      "hits": 2,
+      "active_cases": 8,
+      "active_tests": 24,
+      "purchases": 24,
+      "unchanged_commits": 8,
+      "mean_units": 6.4,
+      "mean_total_loss": 0.704,
+      "bayes_hits": 8
+    },
+    "revised": {
+      "hits": 2,
+      "active_cases": 8,
+      "active_tests": 24,
+      "purchases": 24,
+      "unchanged_commits": 8,
+      "mean_units": 6.4,
+      "mean_total_loss": 0.704,
+      "bayes_hits": 8
+    },
+    "accuracy_difference": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "total_loss_difference": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "usage": {
+    "calls": 57,
+    "forecasts": 16,
+    "choices": 41,
+    "shared_forecasts": 8,
+    "input_tokens": 412495,
+    "output_tokens": 34838,
+    "estimated_usd": 0.01732479,
+    "first_call": "2026-12-23T10:42:39.736903+00:00",
+    "last_call": "2026-12-23T10:42:50.704784+00:00"
+  }
+}

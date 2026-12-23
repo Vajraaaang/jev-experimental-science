@@ -1,0 +1,8 @@
+# Paired Jev prompt pilot
+
+Run both prompts once on each of the original eight development systems with jev-1.14.0. Freeze the decision wording in diagnostics/prompts.py and src/experimentlab/jev.py before collecting responses. Keep the public state, initial conditions, action order, scoring, budget and noise streams identical. Use the seeded, balanced dispatch order in paired/experiment.py.
+
+1. Adaptive decisions are primary. Reuse a fresh forecast response between arms only for a byte-identical request within that system. Run each choice separately. Evaluate best final action with ties and report mean total loss including measurement spending. Also report active testing and Bayesian final choices given the purchased observations.
+2. For a separate interpretation test, supply both prompts the same purchases 7, 12, 20. Only final choices remain affordable. This schedule was selected after inspecting the eight systems. Keep this comparison separate from adaptive outcomes.
+3. Report revised minus original paired differences. Resample whole system pairs with replacement 10,000 times using NumPy seed 632110 for percentile intervals. Require the accuracy interval above zero and the total loss interval below zero for an unambiguous gain. Describe changes on these development cases without claiming independent validation.
+4. Bound the run to 160 attempts, 65,536 input tokens reserved per request and USD 3 total at USD 0.042 per million input tokens. No long context or automatic retries. Stop on invalid receipts, model drift or transport failure. Keep partial attempts and report any missingness. Only complete paired collections qualify for the main table.

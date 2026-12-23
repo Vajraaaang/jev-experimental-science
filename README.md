@@ -4,6 +4,19 @@
 
 **Jev chose no intervention in all eight systems.** That was the best action in two. A fresh paired experiment tested whether clearer instructions or better measurements would change Jev’s decisions.
 
+## Was Jev picking the first option?
+
+**Jev chose no intervention 505 of 512 times when it appeared after the first position.** In a follow-up on the same eight systems, I shuffled the nine final actions, varied their labels and compared raw measurements with summaries. In the six systems where intervention was best, Jev still chose no change in 449 of 456 presentations.
+
+| Evidence shown to Jev | No intervention | Best action | Mean final loss ↓ |
+|---|---:|---:|---:|
+| Raw readings | 297/304 | 77/304 | 0.63393 |
+| Means and changes from baseline | 304/304 | 76/304 | 0.64000 |
+
+The reported probability of no change averaged 36.9% when it appeared first in shuffled menus and 32.1% in later positions. Summarizing the measurements did not improve accuracy. These 608 decisions are repeated presentations of eight systems with the two prompts below.
+
+[Menu experiment and seven exceptions](menu/README.md) · [Results by position and prompt](menu/tables.md) · [All 608 decisions](menu/decisions.csv)
+
 ## Did the revised prompt help?
 
 On December 23, 2026, I ran both prompts on the same eight systems using `jev-1.14.0`. The revision explained the known baseline, the value of testing and how to compare doses. **Both prompts scored 2/8 in both tests.** Jev chose no intervention in all 32 final decisions.
@@ -76,9 +89,10 @@ From a clone with Python 3.12, run the following in a virtual environment. Repla
 python -m pip install -r requirements.lock
 python reproduce.py --case m007
 PYTHONPATH=src python -m paired.replay
+PYTHONPATH=src python -m menu.replay
 python -m pytest
 ```
 
-The first replay verifies the original journals, reruns the simulator, checks the Bayesian reference and compares the original tables and figures with the committed version. The second replay verifies the paired requests, responses, paths and results. [Jev request builder](docs/jev.md) · [Scoring code](src/experimentlab/grading.py) · [Evidence guide](data/README.md)
+The first replay verifies the original journals, reruns the simulator, checks the Bayesian reference and compares the original tables and figures with the committed version. The second replay verifies the paired requests, responses, paths and results. The third checks the randomized menus, label mappings and summary comparisons. [Jev request builder](docs/jev.md) · [Scoring code](src/experimentlab/grading.py) · [Evidence guide](data/README.md)
 
-**Scope.** This is a development study of eight synthetic systems, with one run per condition per system. One system also served in an engineering check. The next test should vary menu order and target direction on matched systems to distinguish a preference for doing nothing from sensitivity to the prompt.
+**Scope.** This is a development study of eight synthetic systems, with one run per condition per system. One system also served in an engineering check. The follow-ups reused these systems. Testing on new systems and flipping target directions while holding the evidence fixed remain open questions.

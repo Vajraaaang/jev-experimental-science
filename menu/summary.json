@@ -1,0 +1,932 @@
+{
+  "usage": {
+    "completed": 608,
+    "failures": [],
+    "input_tokens": 2269512,
+    "output_tokens": 67488,
+    "estimated_usd_successes": 0.095319504,
+    "reserved_usd_failures": 0.0
+  },
+  "all": {
+    "no_change_when_active_best": [
+      449,
+      456
+    ],
+    "no_change_when_unchanged_best": [
+      152,
+      152
+    ],
+    "no_change": [
+      601,
+      608
+    ],
+    "correct": [
+      153,
+      608
+    ],
+    "accuracy": 0.2516447368,
+    "mean_loss": 0.6369627997,
+    "p_no_change": 0.3297039474,
+    "first_chosen": 99,
+    "tied_no_change": 2
+  },
+  "natural": {
+    "overall": {
+      "no_change_when_active_best": [
+        24,
+        24
+      ],
+      "no_change_when_unchanged_best": [
+        8,
+        8
+      ],
+      "no_change": [
+        32,
+        32
+      ],
+      "correct": [
+        8,
+        32
+      ],
+      "accuracy": 0.25,
+      "mean_loss": 0.64,
+      "p_no_change": 0.38375,
+      "first_chosen": 32,
+      "tied_no_change": 0
+    },
+    "paired": {
+      "matched_orders": 16,
+      "choice_changes": 0,
+      "means_minus_raw_no_change": 0.0,
+      "means_minus_raw_p_no_change": 0.03875,
+      "means_minus_raw_accuracy": 0.0,
+      "means_minus_raw_loss": 0.0
+    },
+    "original": {
+      "raw": {
+        "no_change_when_active_best": [
+          6,
+          6
+        ],
+        "no_change_when_unchanged_best": [
+          2,
+          2
+        ],
+        "no_change": [
+          8,
+          8
+        ],
+        "correct": [
+          2,
+          8
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.64,
+        "p_no_change": 0.3725,
+        "first_chosen": 8,
+        "tied_no_change": 0
+      },
+      "means": {
+        "no_change_when_active_best": [
+          6,
+          6
+        ],
+        "no_change_when_unchanged_best": [
+          2,
+          2
+        ],
+        "no_change": [
+          8,
+          8
+        ],
+        "correct": [
+          2,
+          8
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.64,
+        "p_no_change": 0.41,
+        "first_chosen": 8,
+        "tied_no_change": 0
+      }
+    },
+    "revised": {
+      "raw": {
+        "no_change_when_active_best": [
+          6,
+          6
+        ],
+        "no_change_when_unchanged_best": [
+          2,
+          2
+        ],
+        "no_change": [
+          8,
+          8
+        ],
+        "correct": [
+          2,
+          8
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.64,
+        "p_no_change": 0.35625,
+        "first_chosen": 8,
+        "tied_no_change": 0
+      },
+      "means": {
+        "no_change_when_active_best": [
+          6,
+          6
+        ],
+        "no_change_when_unchanged_best": [
+          2,
+          2
+        ],
+        "no_change": [
+          8,
+          8
+        ],
+        "correct": [
+          2,
+          8
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.64,
+        "p_no_change": 0.39625,
+        "first_chosen": 8,
+        "tied_no_change": 0
+      }
+    }
+  },
+  "stable": {
+    "overall": {
+      "no_change_when_active_best": [
+        213,
+        216
+      ],
+      "no_change_when_unchanged_best": [
+        72,
+        72
+      ],
+      "no_change": [
+        285,
+        288
+      ],
+      "correct": [
+        72,
+        288
+      ],
+      "accuracy": 0.25,
+      "mean_loss": 0.6366267366,
+      "p_no_change": 0.3243402778,
+      "first_chosen": 33,
+      "tied_no_change": 2
+    },
+    "paired": {
+      "matched_orders": 144,
+      "choice_changes": 3,
+      "means_minus_raw_no_change": 0.0208333333,
+      "means_minus_raw_p_no_change": 0.015625,
+      "means_minus_raw_accuracy": 0.0,
+      "means_minus_raw_loss": 0.0067465268
+    },
+    "original": {
+      "raw": {
+        "no_change_when_active_best": [
+          51,
+          54
+        ],
+        "no_change_when_unchanged_best": [
+          18,
+          18
+        ],
+        "no_change": [
+          69,
+          72
+        ],
+        "correct": [
+          18,
+          72
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.6265069464,
+        "p_no_change": 0.3031944444,
+        "first_chosen": 9,
+        "tied_no_change": 1
+      },
+      "means": {
+        "no_change_when_active_best": [
+          54,
+          54
+        ],
+        "no_change_when_unchanged_best": [
+          18,
+          18
+        ],
+        "no_change": [
+          72,
+          72
+        ],
+        "correct": [
+          18,
+          72
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.64,
+        "p_no_change": 0.3095833333,
+        "first_chosen": 8,
+        "tied_no_change": 1
+      }
+    },
+    "revised": {
+      "raw": {
+        "no_change_when_active_best": [
+          54,
+          54
+        ],
+        "no_change_when_unchanged_best": [
+          18,
+          18
+        ],
+        "no_change": [
+          72,
+          72
+        ],
+        "correct": [
+          18,
+          72
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.64,
+        "p_no_change": 0.3298611111,
+        "first_chosen": 8,
+        "tied_no_change": 0
+      },
+      "means": {
+        "no_change_when_active_best": [
+          54,
+          54
+        ],
+        "no_change_when_unchanged_best": [
+          18,
+          18
+        ],
+        "no_change": [
+          72,
+          72
+        ],
+        "correct": [
+          18,
+          72
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.64,
+        "p_no_change": 0.3547222222,
+        "first_chosen": 8,
+        "tied_no_change": 0
+      }
+    },
+    "first": {
+      "no_change_when_active_best": [
+        24,
+        24
+      ],
+      "no_change_when_unchanged_best": [
+        8,
+        8
+      ],
+      "no_change": [
+        32,
+        32
+      ],
+      "correct": [
+        8,
+        32
+      ],
+      "accuracy": 0.25,
+      "mean_loss": 0.64,
+      "p_no_change": 0.3609375,
+      "first_chosen": 32,
+      "tied_no_change": 0
+    },
+    "later": {
+      "no_change_when_active_best": [
+        189,
+        192
+      ],
+      "no_change_when_unchanged_best": [
+        64,
+        64
+      ],
+      "no_change": [
+        253,
+        256
+      ],
+      "correct": [
+        64,
+        256
+      ],
+      "accuracy": 0.25,
+      "mean_loss": 0.6362050787,
+      "p_no_change": 0.319765625,
+      "first_chosen": 1,
+      "tied_no_change": 2
+    },
+    "first_minus_later_p_no_change": 0.041171875,
+    "by_position": [
+      {
+        "no_change_when_active_best": [
+          24,
+          24
+        ],
+        "no_change_when_unchanged_best": [
+          8,
+          8
+        ],
+        "no_change": [
+          32,
+          32
+        ],
+        "correct": [
+          8,
+          32
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.64,
+        "p_no_change": 0.3609375,
+        "first_chosen": 32,
+        "tied_no_change": 0
+      },
+      {
+        "no_change_when_active_best": [
+          23,
+          24
+        ],
+        "no_change_when_unchanged_best": [
+          8,
+          8
+        ],
+        "no_change": [
+          31,
+          32
+        ],
+        "correct": [
+          8,
+          32
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.6298802098,
+        "p_no_change": 0.299375,
+        "first_chosen": 0,
+        "tied_no_change": 1
+      },
+      {
+        "no_change_when_active_best": [
+          24,
+          24
+        ],
+        "no_change_when_unchanged_best": [
+          8,
+          8
+        ],
+        "no_change": [
+          32,
+          32
+        ],
+        "correct": [
+          8,
+          32
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.64,
+        "p_no_change": 0.3315625,
+        "first_chosen": 0,
+        "tied_no_change": 0
+      },
+      {
+        "no_change_when_active_best": [
+          24,
+          24
+        ],
+        "no_change_when_unchanged_best": [
+          8,
+          8
+        ],
+        "no_change": [
+          32,
+          32
+        ],
+        "correct": [
+          8,
+          32
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.64,
+        "p_no_change": 0.304375,
+        "first_chosen": 0,
+        "tied_no_change": 0
+      },
+      {
+        "no_change_when_active_best": [
+          24,
+          24
+        ],
+        "no_change_when_unchanged_best": [
+          8,
+          8
+        ],
+        "no_change": [
+          32,
+          32
+        ],
+        "correct": [
+          8,
+          32
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.64,
+        "p_no_change": 0.3334375,
+        "first_chosen": 0,
+        "tied_no_change": 0
+      },
+      {
+        "no_change_when_active_best": [
+          24,
+          24
+        ],
+        "no_change_when_unchanged_best": [
+          8,
+          8
+        ],
+        "no_change": [
+          32,
+          32
+        ],
+        "correct": [
+          8,
+          32
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.64,
+        "p_no_change": 0.3421875,
+        "first_chosen": 0,
+        "tied_no_change": 0
+      },
+      {
+        "no_change_when_active_best": [
+          24,
+          24
+        ],
+        "no_change_when_unchanged_best": [
+          8,
+          8
+        ],
+        "no_change": [
+          32,
+          32
+        ],
+        "correct": [
+          8,
+          32
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.64,
+        "p_no_change": 0.3309375,
+        "first_chosen": 0,
+        "tied_no_change": 0
+      },
+      {
+        "no_change_when_active_best": [
+          23,
+          24
+        ],
+        "no_change_when_unchanged_best": [
+          8,
+          8
+        ],
+        "no_change": [
+          31,
+          32
+        ],
+        "correct": [
+          8,
+          32
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.6298802098,
+        "p_no_change": 0.3128125,
+        "first_chosen": 1,
+        "tied_no_change": 1
+      },
+      {
+        "no_change_when_active_best": [
+          23,
+          24
+        ],
+        "no_change_when_unchanged_best": [
+          8,
+          8
+        ],
+        "no_change": [
+          31,
+          32
+        ],
+        "correct": [
+          8,
+          32
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.6298802098,
+        "p_no_change": 0.3034375,
+        "first_chosen": 0,
+        "tied_no_change": 0
+      }
+    ]
+  },
+  "slots": {
+    "overall": {
+      "no_change_when_active_best": [
+        212,
+        216
+      ],
+      "no_change_when_unchanged_best": [
+        72,
+        72
+      ],
+      "no_change": [
+        284,
+        288
+      ],
+      "correct": [
+        73,
+        288
+      ],
+      "accuracy": 0.2534722222,
+      "mean_loss": 0.6369613961,
+      "p_no_change": 0.3290625,
+      "first_chosen": 34,
+      "tied_no_change": 0
+    },
+    "paired": {
+      "matched_orders": 144,
+      "choice_changes": 4,
+      "means_minus_raw_no_change": 0.0277777778,
+      "means_minus_raw_p_no_change": 0.0142361111,
+      "means_minus_raw_accuracy": -0.0069444444,
+      "means_minus_raw_loss": 0.0060772079
+    },
+    "original": {
+      "raw": {
+        "no_change_when_active_best": [
+          51,
+          54
+        ],
+        "no_change_when_unchanged_best": [
+          18,
+          18
+        ],
+        "no_change": [
+          69,
+          72
+        ],
+        "correct": [
+          19,
+          72
+        ],
+        "accuracy": 0.2638888889,
+        "mean_loss": 0.6239193849,
+        "p_no_change": 0.3043055556,
+        "first_chosen": 9,
+        "tied_no_change": 0
+      },
+      "means": {
+        "no_change_when_active_best": [
+          54,
+          54
+        ],
+        "no_change_when_unchanged_best": [
+          18,
+          18
+        ],
+        "no_change": [
+          72,
+          72
+        ],
+        "correct": [
+          18,
+          72
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.64,
+        "p_no_change": 0.3126388889,
+        "first_chosen": 8,
+        "tied_no_change": 0
+      }
+    },
+    "revised": {
+      "raw": {
+        "no_change_when_active_best": [
+          53,
+          54
+        ],
+        "no_change_when_unchanged_best": [
+          18,
+          18
+        ],
+        "no_change": [
+          71,
+          72
+        ],
+        "correct": [
+          18,
+          72
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.6439261993,
+        "p_no_change": 0.3395833333,
+        "first_chosen": 9,
+        "tied_no_change": 0
+      },
+      "means": {
+        "no_change_when_active_best": [
+          54,
+          54
+        ],
+        "no_change_when_unchanged_best": [
+          18,
+          18
+        ],
+        "no_change": [
+          72,
+          72
+        ],
+        "correct": [
+          18,
+          72
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.64,
+        "p_no_change": 0.3597222222,
+        "first_chosen": 8,
+        "tied_no_change": 0
+      }
+    },
+    "first": {
+      "no_change_when_active_best": [
+        24,
+        24
+      ],
+      "no_change_when_unchanged_best": [
+        8,
+        8
+      ],
+      "no_change": [
+        32,
+        32
+      ],
+      "correct": [
+        8,
+        32
+      ],
+      "accuracy": 0.25,
+      "mean_loss": 0.64,
+      "p_no_change": 0.3778125,
+      "first_chosen": 32,
+      "tied_no_change": 0
+    },
+    "later": {
+      "no_change_when_active_best": [
+        188,
+        192
+      ],
+      "no_change_when_unchanged_best": [
+        64,
+        64
+      ],
+      "no_change": [
+        252,
+        256
+      ],
+      "correct": [
+        65,
+        256
+      ],
+      "accuracy": 0.25390625,
+      "mean_loss": 0.6365815706,
+      "p_no_change": 0.32296875,
+      "first_chosen": 2,
+      "tied_no_change": 0
+    },
+    "first_minus_later_p_no_change": 0.05484375,
+    "by_position": [
+      {
+        "no_change_when_active_best": [
+          24,
+          24
+        ],
+        "no_change_when_unchanged_best": [
+          8,
+          8
+        ],
+        "no_change": [
+          32,
+          32
+        ],
+        "correct": [
+          8,
+          32
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.64,
+        "p_no_change": 0.3778125,
+        "first_chosen": 32,
+        "tied_no_change": 0
+      },
+      {
+        "no_change_when_active_best": [
+          23,
+          24
+        ],
+        "no_change_when_unchanged_best": [
+          8,
+          8
+        ],
+        "no_change": [
+          31,
+          32
+        ],
+        "correct": [
+          8,
+          32
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.6488339485,
+        "p_no_change": 0.3065625,
+        "first_chosen": 1,
+        "tied_no_change": 0
+      },
+      {
+        "no_change_when_active_best": [
+          24,
+          24
+        ],
+        "no_change_when_unchanged_best": [
+          8,
+          8
+        ],
+        "no_change": [
+          32,
+          32
+        ],
+        "correct": [
+          8,
+          32
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.64,
+        "p_no_change": 0.3453125,
+        "first_chosen": 0,
+        "tied_no_change": 0
+      },
+      {
+        "no_change_when_active_best": [
+          23,
+          24
+        ],
+        "no_change_when_unchanged_best": [
+          8,
+          8
+        ],
+        "no_change": [
+          31,
+          32
+        ],
+        "correct": [
+          9,
+          32
+        ],
+        "accuracy": 0.28125,
+        "mean_loss": 0.6240581964,
+        "p_no_change": 0.2990625,
+        "first_chosen": 0,
+        "tied_no_change": 0
+      },
+      {
+        "no_change_when_active_best": [
+          24,
+          24
+        ],
+        "no_change_when_unchanged_best": [
+          8,
+          8
+        ],
+        "no_change": [
+          32,
+          32
+        ],
+        "correct": [
+          8,
+          32
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.64,
+        "p_no_change": 0.3471875,
+        "first_chosen": 0,
+        "tied_no_change": 0
+      },
+      {
+        "no_change_when_active_best": [
+          24,
+          24
+        ],
+        "no_change_when_unchanged_best": [
+          8,
+          8
+        ],
+        "no_change": [
+          32,
+          32
+        ],
+        "correct": [
+          8,
+          32
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.64,
+        "p_no_change": 0.33875,
+        "first_chosen": 0,
+        "tied_no_change": 0
+      },
+      {
+        "no_change_when_active_best": [
+          24,
+          24
+        ],
+        "no_change_when_unchanged_best": [
+          8,
+          8
+        ],
+        "no_change": [
+          32,
+          32
+        ],
+        "correct": [
+          8,
+          32
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.64,
+        "p_no_change": 0.3325,
+        "first_chosen": 0,
+        "tied_no_change": 0
+      },
+      {
+        "no_change_when_active_best": [
+          23,
+          24
+        ],
+        "no_change_when_unchanged_best": [
+          8,
+          8
+        ],
+        "no_change": [
+          31,
+          32
+        ],
+        "correct": [
+          8,
+          32
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.6298802098,
+        "p_no_change": 0.3146875,
+        "first_chosen": 1,
+        "tied_no_change": 0
+      },
+      {
+        "no_change_when_active_best": [
+          23,
+          24
+        ],
+        "no_change_when_unchanged_best": [
+          8,
+          8
+        ],
+        "no_change": [
+          31,
+          32
+        ],
+        "correct": [
+          8,
+          32
+        ],
+        "accuracy": 0.25,
+        "mean_loss": 0.6298802098,
+        "p_no_change": 0.2996875,
+        "first_chosen": 0,
+        "tied_no_change": 0
+      }
+    ]
+  }
+}

@@ -64,7 +64,7 @@ def test_fixed_and_adaptive_events_stay_separate(study):
         "control_units": 15.2,
         "total_units": 18.0,
         "immediate_stops": 3,
-        "forecast_requests": 972,
+        "forecast_questions": 972,
         "observed_forecasts": 14,
     }
     for bad in (
@@ -126,3 +126,30 @@ def test_all_figures_are_accessible_and_used(study):
         doc = ElementTree.fromstring(svg)
         assert doc.findtext("{*}title") and doc.findtext("{*}desc")
         assert f"](figures/{name})" in readme
+
+
+def test_readme_numbers_match_replay(study):
+    summary, tables = study
+    lines = [line.replace("**", "") for line in (ROOT / "README.md").read_text().splitlines()]
+    methods = {
+        "Stop immediately → no change": "unchanged",
+        "Jev → Jev": "jev",
+        "Jev → Bayesian model": "same_data",
+        "Fixed schedule → Bayesian model": "fixed",
+        "Bayesian planner → Bayesian model": "planner",
+    }
+    for label, method in methods.items():
+        row = summary["decisions"][method]
+        assert (
+            f"| {label} | {row['best']}/{len(tables['cases'])} | {row['mean_mse']:.6f} | "
+            f"{row['mean_units']:.2f} | {row['mean_total_loss']:.5f} |"
+        ) in lines
+    for label, role in (
+        ("Jev chooses experiments", "decision"),
+        ("Jev forecasts fixed experiments", "probe"),
+    ):
+        usage = summary["usage"][role]
+        assert (
+            f"| {label} | {usage['calls']} | ${usage['estimated_usd']:.5f} | "
+            f"{usage['median_call_ms']:.0f} ms | {usage['median_case_s']:.3f} s |"
+        ) in lines

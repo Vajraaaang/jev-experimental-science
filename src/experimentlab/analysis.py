@@ -185,7 +185,7 @@ def analyze(root):
             "control_units": sum(a.cost_ticks for a in controls) / 20,
             "total_units": sum(a.cost_ticks for a in purchased) / 20,
             "immediate_stops": sum(not r["measurements"] for r in cases),
-            "forecast_requests": sum(
+            "forecast_questions": sum(
                 r["questions"]
                 for r in calls
                 if r["stage"] == "forecast" and r["role"] == "decision"

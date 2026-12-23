@@ -40,7 +40,7 @@
     "control_units": 15.2,
     "total_units": 18.0,
     "immediate_stops": 3,
-    "forecast_requests": 972,
+    "forecast_questions": 972,
     "observed_forecasts": 14
   },
   "forecasts": {

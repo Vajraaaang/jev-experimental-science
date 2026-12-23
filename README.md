@@ -4,7 +4,7 @@
 
 Jev’s final decision was **no intervention in all eight systems**. That was the best available action in two. Six of the seven measurements Jev bought could not distinguish the possible systems, even with perfect readout precision.
 
-[Replay a decision](#replay-a-decision) · [Methods](docs/methods.md) · [Recorded requests](data/decision) · [Results](results/summary.json)
+[Replay a decision](#replay-a-decision) · [Methods](docs/methods.md) · [Recorded requests](data/decision) · [Results](results/summary.json) · [Linux and macOS checks](https://github.com/Vajraaaang/jev-experimental-science/actions/workflows/tests.yml)
 
 ![Three systems stopped immediately, four bought one control, and one bought three measurements. Jev left all eight unchanged. Six had a better option.](figures/decisions.svg)
 
@@ -47,7 +47,7 @@ The Jev minus Bayesian difference was +0.04030. A paired 95% bootstrap interval 
 
 ![Case times ranged from 0.59 to 1.89 seconds, split by forecast calls, choice calls and local work.](figures/time-and-cost.svg)
 
-Forecasting consumed 63% of decision-run input tokens. The estimates use the recorded rate of $0.042 per million input tokens. Measurement units are virtual. Run times include simulation, reference calculations and logging. [Call records](results/calls.csv)
+During decision runs, 14 forecast requests covered 972 possible outcomes and consumed 63% of the input tokens. Jev bought measurements for just 14 of those outcomes. The estimates use the recorded rate of $0.042 per million input tokens. Measurement units are virtual. Run times include simulation, reference calculations and logging. [Call records](results/calls.csv)
 
 ## Replay a decision
 
